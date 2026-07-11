@@ -1,8 +1,8 @@
-# DISCIPLINE PROTOCOL — full rule text (rules 1–28) · public edition
+# DISCIPLINE PROTOCOL — full rule text (rules 1–29) · public edition
 
 > **Source of truth for the discipline rules.** `~/.claude/CLAUDE.md` carries only the compact index (number + title, plus a one-line safety trava for the hard rules); the full body of each rule lives HERE. Read this file at session start in any repo with a `discipline/` folder, or whenever a rule's detail is needed before acting. Referenced by `~/.claude/CLAUDE.md` and by the `discipline` / `discipline-global` skills.
 >
-> Public edition: renumbered clean (1–28), consolidation stubs removed. The author's private edition keeps the historical numbering.
+> Public edition: renumbered clean (1–29), consolidation stubs removed. The author's private edition keeps the historical numbering.
 >
 > **Nomes de papéis:** o protocolo cita gates e skills pelos nomes do setup do autor — `/security-audit`, `/triad-coverage`, `/triad-review` (bateria pré-PR, rule #21) e `/button-remember`, `/web-rememberer`, `/impeccable` (camada visual, rule #22). Trate-os como **papéis, não produtos**: mapeie cada um para a skill/ferramenta equivalente do seu ambiente. Conforme forem publicados como skills instaláveis, os links aparecerão aqui.
 
@@ -896,6 +896,16 @@ Before responding to any request that touches code, branches, PRs, or repository
     3. **Implementação** — em pequenos incrementos, cada um testado **adversarialmente**, de preferência por agente de outro modelo/outra empresa (ou mais de um). Incremento só avança com testes adversariais verdes **+ aprovação**. Em caso de paralelismo, usar **dynamic workflows** para paralelizar os incrementos — e também os testes adversariais, na ausência de um agente da concorrência.
     4. **Caça a bugs** — bateria adversarial final com os agentes concorrentes disponíveis, ou com dynamic workflows fazendo esse papel.
     5. **Gate humano** — aguardar revisão humana; **abrir PR apenas com permissão explícita** (rule #21).
+
+29. **DIGEST de fim de sprint — o DIARY vira skills antes do próximo sprint nascer.**
+
+    Quando SPRINT.md delimitar o encerramento (DoD atingido ou anotação de fim — **anotar é dever do agente**; sinais de sprint concluído sem anotação → notificar o humano antes de seguir), executar o ritual nesta ordem:
+
+    1. **Colher** — digest do DIARY **completo** do sprint (mecânica: skill `diary-digest` no setup do autor — fan-out de miners, histograma de penalidades `[label]`, reflexão k0–k4, watermark pra não re-minerar). Extrair o máximo: falha recorrente (label ≥2×) → **skill de prevenção / trava mecânica** (rule #26 — nunca só prosa); padrão repetido → **skill utilitária**; decisão/regra de negócio durável → **ETERNAL**; atrito recorrente com o humano → **HUMAN/processo**; ouro avulso → **Mycorrhiza** (rule #16). Prova de conceito: a skill `security-audit` nasceu de um digest.
+    2. **Arquivar** — renomear `DIARY.md` → `DIARY_N.md` (N sequencial, imutável dali em diante) e criar `DIARY.md` limpo com o header do sprint seguinte.
+    3. **Gate de abertura** — nenhum sprint novo começa sobre DIARY não-digerido: skills e travas propostas são criadas (ou encaminhadas via HUMAN para aprovação) **antes** do próximo sprint abrir. Cada erro do diário é pago **uma vez**.
+
+    Liturgia completa e categorias de extração: **ETERNAL §0**.
 
 If the user mentions DIARY, SPRINT, JIRA, HUMAN, PLAN, "discipline", or asks for a sprint report / DoD generation, prioritize loading the `discipline` skill. If the user mentions UI, frontend, Flutter screen, Blade view, polish, audit visual, design, or touches the project's frontend directories, prioritize loading your polish skill (rule #22 / ETERNAL). If the user touches code that introduces business logic (new domain action / service / migration with side effects), and ETERNAL.md exists in the project, apply the dual-layer pattern (rule #23): inline minimal + ETERNAL.md extensive, both before opening PR.
 
