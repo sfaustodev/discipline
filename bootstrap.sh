@@ -8,7 +8,7 @@ TEMPLATES="$SKILL_DIR/templates"
 TARGET_DIR="discipline"
 LANG_CHOICE="${1:-}"
 if [ -z "$LANG_CHOICE" ] && [ -e /dev/tty ]; then
-  read -r -p "🌐 Idioma dos arquivos / Language for the files [pt-BR/en/...] (en): " LANG_CHOICE </dev/tty || true
+  read -r -p "🌐 Idioma dos arquivos / Language for the files [pt-BR/en/...] (en): " LANG_CHOICE 2>/dev/null </dev/tty || true
 fi
 LANG_CHOICE="${LANG_CHOICE:-en}"
 

@@ -8,7 +8,7 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE_DIR="$HOME/.claude"
 say(){ printf "%b\n" "$*"; }
-ask(){ local q="$1" d="$2" a=""; if [ -e /dev/tty ]; then read -r -p "$q" a </dev/tty || a=""; fi; printf "%s" "${a:-$d}"; }
+ask(){ local q="$1" d="$2" a=""; if [ -e /dev/tty ]; then read -r -p "$q" a 2>/dev/null </dev/tty || a=""; fi; printf "%s" "${a:-$d}"; }
 
 say ""
 say "🏛  discipline — installer"
@@ -24,6 +24,7 @@ cp -Rf "$REPO_DIR/skills/." "$CLAUDE_DIR/skills/"
 rm -rf "$CLAUDE_DIR/skills/discipline/templates"
 cp -R "$REPO_DIR/templates" "$CLAUDE_DIR/skills/discipline/templates"
 cp -f "$REPO_DIR/agents/diary-miner.md" "$CLAUDE_DIR/agents/"
+find "$CLAUDE_DIR/skills" -name .DS_Store -delete 2>/dev/null || true
 say "✓ skills instaladas: discipline, diary-digest (+ agente diary-miner)"
 
 # 3) protocolo — nunca sobrescreve uma edição existente
