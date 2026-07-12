@@ -1,0 +1,21 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  sanity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax (installer + bootstrap)
+        run: bash -n install.sh bootstrap.sh
+      - name: Protocol integrity (29 rules, clean sequence)
+        run: |
+          COUNT=$(grep -cE '^[0-9]{1,2}\. \*\*' PROTOCOL.md)
+          test "$COUNT" -eq 29
+      - name: No private fingerprints
+        run: |
+          ! grep -rnE "CFO|Rodinei|SCRUM-[0-9]" PROTOCOL.md templates/ skills/ agents/ install.sh bootstrap.sh
